@@ -1,0 +1,82 @@
+[
+  {
+    "id": 1,
+    "category": "Doner",
+    "name": "Classic Doner",
+    "price": 5.5,
+    "image": "doner.jpg",
+    "description": "Traditional recipe with grilled chicken and garlic sauce."
+  },
+  {
+    "id": 2,
+    "category": "Doner",
+    "name": "Fresh Veggie",
+    "price": 4.9,
+    "image": "doner2.jpg",
+    "description": "Light and healthy with extra greens and tomatoes."
+  },
+  {
+    "id": 3,
+    "category": "Doner",
+    "name": "Crispy Deluxe",
+    "price": 6.2,
+    "image": "doner3.jpg",
+    "description": "Fried crispy chicken with spicy jalapenos."
+  },
+  {
+    "id": 4,
+    "category": "Doner",
+    "name": "Beef Master",
+    "price": 7.5,
+    "image": "https://images.unsplash.com/photo-1529006557810-274b9b2fc783?w=500",
+    "description": "Premium beef cuts with caramelized onions."
+  },
+  {
+    "id": 5,
+    "category": "Sides",
+    "name": "Golden Fries",
+    "price": 2.5,
+    "image": "https://images.unsplash.com/photo-1573080496219-bb080dd4f877?w=500",
+    "description": "Large portion of crispy sea-salted fries."
+  },
+  {
+    "id": 6,
+    "category": "Sides",
+    "name": "Cheese Sticks",
+    "price": 3.5,
+    "image": "cheese.jpeg",
+    "description": "Melty mozzarella with marinara dip."
+  },
+  {
+    "id": 7,
+    "category": "Sides",
+    "name": "Nuggets (6pcs)",
+    "price": 4.0,
+    "image": "https://images.unsplash.com/photo-1562967914-608f82629710?w=500",
+    "description": "Chicken nuggets with honey mustard sauce."
+  },
+  {
+    "id": 8,
+    "category": "Drinks",
+    "name": "Coca-Cola",
+    "price": 1.5,
+    "image": "https://images.unsplash.com/photo-1622483767028-3f66f32aef97?w=500",
+    "description": "Chilled 500ml bottle."
+  },
+  {
+    "id": 9,
+    "category": "Drinks",
+    "name": "Iced Tea",
+    "price": 1.5,
+    "image": "https://images.unsplash.com/photo-1556679343-c7306c1976bc?w=500",
+    "description": "Peach or Lemon refreshing tea."
+  },
+  {
+    "id": 10,
+    "category": "Drinks",
+    "name": "Mineral Water",
+    "price": 1.0,
+    "image": "water.jpeg",
+    "description": "Still or sparkling natural water."
+  }
+]

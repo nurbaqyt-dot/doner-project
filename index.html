@@ -1,0 +1,387 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pushkin Doner | Premium Delivery</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --accent: #ff4757;
+        --dark: #1e272e;
+        --gray: #f1f2f6;
+        --text: #2f3542;
+      }
+
+      * {
+        box-sizing: border-box;
+        font-family: "Poppins", sans-serif;
+        transition: all 0.3s ease;
+      }
+      body {
+        margin: 0;
+        background-color: var(--gray);
+        color: var(--text);
+        scroll-behavior: smooth;
+      }
+
+      nav {
+        background: rgba(255, 255, 255, 0.95);
+        backdrop-filter: blur(10px);
+        padding: 15px 8%;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+      }
+
+      .logo {
+        font-weight: 700;
+        font-size: 1.5rem;
+        color: var(--dark);
+      }
+      .logo span {
+        color: var(--accent);
+      }
+
+      .cart-trigger {
+        background: var(--dark);
+        color: white;
+        padding: 10px 25px;
+        border-radius: 50px;
+        cursor: pointer;
+        border: none;
+        font-weight: 600;
+      }
+
+      .hero {
+        height: 40vh;
+        background:
+          linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)),
+          url("https://images.unsplash.com/photo-1552332386-f8dd00dc2f85?w=1200");
+        background-size: cover;
+        background-position: center;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        color: white;
+        text-align: center;
+      }
+
+      .hero h2 {
+        font-size: 3rem;
+        margin: 0;
+      }
+
+      .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 40px 20px;
+      }
+
+      .categories {
+        display: flex;
+        gap: 15px;
+        margin-bottom: 30px;
+        overflow-x: auto;
+        padding-bottom: 10px;
+      }
+
+      .cat-pill {
+        background: white;
+        padding: 8px 25px;
+        border-radius: 20px;
+        cursor: pointer;
+        white-space: nowrap;
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+      }
+      .totalation {
+        display: flex;
+        align-items: center;
+        width: 300px;
+        height: 100px;
+        background-color: white;
+        justify-content: center;
+        border-radius: 20px;
+        gap: 10px;
+        margin: 20px auto;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+      }
+      .cat-pill.active {
+        background: var(--accent);
+        color: white;
+      }
+
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+        gap: 25px;
+      }
+
+      .food-card {
+        background: white;
+        border-radius: 20px;
+        overflow: hidden;
+        position: relative;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.03);
+      }
+
+      .food-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+      }
+
+      .food-card img {
+        width: 100%;
+        height: 200px;
+        object-fit: cover;
+      }
+
+      .badge {
+        position: absolute;
+        top: 15px;
+        right: 15px;
+        background: rgba(255, 255, 255, 0.9);
+        padding: 5px 12px;
+        border-radius: 10px;
+        font-weight: 700;
+        color: var(--accent);
+      }
+
+      .content {
+        padding: 20px;
+      }
+      .content h3 {
+        margin: 0 0 10px 0;
+        font-size: 1.2rem;
+      }
+      .content p {
+        font-size: 0.9rem;
+        color: #747d8c;
+        margin-bottom: 20px;
+        height: 40px;
+      }
+
+      .btn-add {
+        width: 100%;
+        padding: 12px;
+        border: none;
+        background: var(--gray);
+        border-radius: 12px;
+        font-weight: 600;
+        cursor: pointer;
+      }
+
+      .btn-add:hover {
+        background: var(--accent);
+        color: white;
+      }
+
+      #added-msg {
+        position: fixed;
+        bottom: 20px;
+        left: 50%;
+        transform: translateX(-50%);
+        background: var(--dark);
+        color: white;
+        padding: 12px 30px;
+        border-radius: 50px;
+        display: none;
+        z-index: 2000;
+      }
+    </style>
+  </head>
+  <body>
+    <nav>
+      <div class="logo">Pushkin<span>Doner</span></div>
+      <button class="cart-trigger">
+        Order Now (<span id="count">0</span>)
+      </button>
+    </nav>
+
+    <section class="hero">
+      <h2>Freshly Grilled</h2>
+      <p>Premium ingredients on Pushkin Street</p>
+    </section>
+
+    <div class="container">
+      <div class="categories">
+        <div class="cat-pill active">
+          <button
+            style="background-color: transparent; border: none; cursor: pointer"
+            id="allBtn"
+          >
+            All Items
+          </button>
+        </div>
+        <button id="donerBtn" style="border: none" class="cat-pill">
+          Doners
+        </button>
+        <button id="drinkBtn" style="border: none" class="cat-pill">
+          Drinks
+        </button>
+        <button id="sideBtn" style="border: none" class="cat-pill">
+          Sides
+        </button>
+      </div>
+
+      <div class="grid" id="menu-grid"></div>
+      <div id="total-container"></div>
+    </div>
+
+    <div id="added-msg">Item added to your basket! 🥙</div>
+
+    <script>
+      let allBtn = document.getElementById("allBtn");
+      let donerBtn = document.getElementById("donerBtn");
+      let drinkBtn = document.getElementById("drinkBtn");
+      let sideBtn = document.getElementById("sideBtn");
+      let grid = document.getElementById("menu-grid");
+      let URL = "./data.json";
+
+      async function btns() {
+        const res = await fetch(URL);
+        const data = await res.json();
+
+        grid.innerHTML = "";
+
+        for (let i = 0; i < data.length; i++) {
+          const item = data[i];
+
+          const content = document.createElement("div");
+          content.innerHTML = `
+        <div class="food-card">
+          <div class="badge">$${item.price.toFixed(2)}</div>
+          <img src="${item.image}" alt="${item.name}">
+          <div class="content">
+            <h3>${item.name}</h3>
+            <p>${item.description}</p>
+            <button class="btn-add">Add to Basket</button>
+          </div>
+        </div>
+      `;
+
+          grid.appendChild(content);
+        }
+      }
+
+      allBtn.addEventListener("click", btns);
+
+      async function doners() {
+        let promise = await fetch(URL);
+        let data = await promise.json();
+
+        grid.innerHTML = "";
+
+        for (let i = 0; i < 4 && i < data.length; i++) {
+          let item = data[i];
+
+          let donerContent = document.createElement("div");
+          donerContent.innerHTML = `
+          <div class="food-card">
+          <div class="badge">$${item.price.toFixed(2)}</div>
+          <img src="${item.image}" alt="${item.name}">
+          <div class="content">
+            <h3>${item.name}</h3>
+            <p>${item.description}</p>
+            <button class="btn-add">Add to Basket</button>
+          </div>
+        </div>`;
+          grid.appendChild(donerContent);
+        }
+      }
+      donerBtn.addEventListener("click", doners);
+      async function drinks() {
+        let promise = await fetch(URL);
+        let data = await promise.json();
+
+        grid.innerHTML = "";
+
+        for (let i = 7; i < 11 && i < data.length; i++) {
+          let item = data[i];
+
+          let drinkContent = document.createElement("div");
+          drinkContent.innerHTML = `
+          <div class="food-card">
+          <div class="badge">$${item.price.toFixed(2)}</div>
+          <img src="${item.image}" alt="${item.name}">
+          <div class="content">
+            <h3>${item.name}</h3>
+            <p>${item.description}</p>
+            <button class="btn-add">Add to Basket</button>
+          </div>
+        </div>`;
+          grid.appendChild(drinkContent);
+        }
+      }
+      drinkBtn.addEventListener("click", drinks);
+
+      async function sides() {
+        let promise = await fetch(URL);
+        let data = await promise.json();
+
+        grid.innerHTML = "";
+
+        for (let i = 4; i < 7 && i < data.length; i++) {
+          let item = data[i];
+
+          let sideContent = document.createElement("div");
+          sideContent.innerHTML = `
+          <div class="food-card">
+          <div class="badge">$${item.price.toFixed(2)}</div>
+          <img src="${item.image}" alt="${item.name}">
+          <div class="content">
+            <h3>${item.name}</h3>
+            <p>${item.description}</p>
+            <button class="btn-add">Add to Basket</button>
+          </div>
+        </div>`;
+          grid.appendChild(sideContent);
+        }
+      }
+      sideBtn.addEventListener("click", sides);
+
+      let totalContainer = document.getElementById("total-container");
+      let totalPrice = 0;
+
+      grid.addEventListener("click", function (e) {
+        if (!e.target.classList.contains("btn-add")) return;
+
+        let card = e.target.closest(".food-card");
+        let priceText = card.querySelector(".badge").textContent;
+        let price = parseFloat(priceText.replace("$", ""));
+
+        totalPrice += price;
+
+        let totalEl = document.querySelector(".totalation");
+        if (!totalEl) {
+          totalContainer.innerHTML = `
+      <div class="totalation" style="
+        display: flex;
+        align-items: center;
+        width: 300px;
+        height: 100px;
+        background-color: white;
+        justify-content: center;
+        border-radius: 20px;
+        gap: 10px;
+      ">
+        <p>Total price:</p>
+        <p class="price">$${totalPrice.toFixed(2)}</p>
+      </div>
+    `;
+        } else {
+          totalEl.querySelector(".price").textContent =
+            `$${totalPrice.toFixed(2)}`;
+        }
+      });
+    </script>
+  </body>
+</html>
